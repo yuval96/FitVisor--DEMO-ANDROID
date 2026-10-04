@@ -47,8 +47,8 @@ import kotlin.math.abs
  *                                           definition, so this vector is
  *                                           naturally far from vertical there.
  *  - [RepError.ASYMMETRIC_ARM_POSITION]     left/right elbow angle differ by
- *                                           more than 12 deg (8-12 deg
- *                                           tolerated). Only checked once a
+ *                                           more than 18 deg for 3
+ *                                           consecutive frames. Only checked once a
  *                                           press is underway (elbow angle >
  *                                           [START_ELBOW_MAX]), not while racked.
  *  - [RepError.INSUFFICIENT_ELBOW_EXTENSION] a genuine press attempt (PRESSING
@@ -102,12 +102,13 @@ class ShoulderPressRuleEngine {
         private const val ARMS_VERTICAL_CONSEC_FRAMES = 3
         private const val ARM_VERTICAL_CHECK_MIN_ELBOW = 140.0
 
-        // Left/right elbow-angle symmetry. <=8 deg difference is fine, 8-12 is
-        // a tolerated grey zone, >12 deg is a real asymmetry fault. Lowered
-        // from 25 (grey zone 20-25) -- that required a very exaggerated,
-        // almost unrealistic imbalance before ever flagging anything.
-        private const val ELBOW_ASYMMETRY_VIOLATION_MIN = 12.0
-        private const val ASYMMETRY_CONSEC_FRAMES = 2
+        // Left/right elbow-angle symmetry. A difference of up to 18 deg is
+        // tolerated, >18 deg is a real asymmetry fault. The original 25
+        // required a very exaggerated, almost unrealistic imbalance before
+        // ever flagging anything; 12 (with a 2-frame gate) was too strict and
+        // failed reps on small natural left/right differences.
+        private const val ELBOW_ASYMMETRY_VIOLATION_MIN = 18.0
+        private const val ASYMMETRY_CONSEC_FRAMES = 3
 
         // A press attempt must sustain PRESSING for this many consecutive
         // frames before a return to the rack without lockout is scored as a
