@@ -47,7 +47,7 @@ import kotlin.math.abs
  *                                           definition, so this vector is
  *                                           naturally far from vertical there.
  *  - [RepError.ASYMMETRIC_ARM_POSITION]     left/right elbow angle differ by
- *                                           more than 18 deg for 3
+ *                                           more than 12 deg for 3
  *                                           consecutive frames. Only checked once a
  *                                           press is underway (elbow angle >
  *                                           [START_ELBOW_MAX]), not while racked.
@@ -102,12 +102,12 @@ class ShoulderPressRuleEngine {
         private const val ARMS_VERTICAL_CONSEC_FRAMES = 3
         private const val ARM_VERTICAL_CHECK_MIN_ELBOW = 140.0
 
-        // Left/right elbow-angle symmetry. A difference of up to 18 deg is
-        // tolerated, >18 deg is a real asymmetry fault. The original 25
+        // Left/right elbow-angle symmetry. A difference of up to 12 deg is
+        // tolerated, >12 deg is a real asymmetry fault. The original 25
         // required a very exaggerated, almost unrealistic imbalance before
-        // ever flagging anything; 12 (with a 2-frame gate) was too strict and
-        // failed reps on small natural left/right differences.
-        private const val ELBOW_ASYMMETRY_VIOLATION_MIN = 18.0
+        // ever flagging anything. The gate is 3 frames because 12 deg with a
+        // 2-frame gate failed reps on small natural left/right differences.
+        private const val ELBOW_ASYMMETRY_VIOLATION_MIN = 12.0
         private const val ASYMMETRY_CONSEC_FRAMES = 3
 
         // A press attempt must sustain PRESSING for this many consecutive
