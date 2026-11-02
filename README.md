@@ -1,23 +1,19 @@
-# FitVisor - AI Fitness Assistant
+# FitVisor - Real-Time Exercise Form Analysis
 
-This application uses MediaPipe Pose Landmarker to provide real-time biomechanical feedback for physical exercises.
+FitVisor is an Android fitness application designed to help users improve their workout technique through real-time computer vision and pose estimation.
 
-## Pipeline Architecture
+Using **MediaPipe Pose**, the application tracks body landmarks through the smartphone camera, calculates joint angles, and evaluates exercise execution using biomechanical rules and state-machine algorithms.
 
-The app is built using a modular pipeline to ensure local, on-device processing:
+### Key Features
+- **Real-Time Pose Tracking:** Detects and visualizes body movements.
+- **Exercise Form Analysis:** Identifies incorrect posture and movement patterns.
+- **Automatic Rep Counting:** Tracks correct and incorrect repetitions.
+- **Instant Feedback:** Provides visual and audio guidance during workouts.
+- **Workout Summary:** Displays performance statistics and identifies errors in individual repetitions.
+- **Supported Exercises:** Squats, Push-ups, Biceps Curls, and Shoulder Presses.
+- **On-Device Processing:** No external sensors, cloud services, or additional hardware required.
 
-1.  **Camera Input**: Uses CameraX to capture live frames.
-2.  **MediaPipe Pose Module**: Detects body landmarks from the camera stream.
-3.  **Kinematic Calculator**: Computes joint angles (e.g., knee angle) and features (e.g., torso inclination) using vector geometry.
-4.  **Rule Engine**: A state machine that tracks exercise phases ("Up" -> "Down" -> "Up") and evaluates form against biomechanical thresholds.
-5.  **Feedback UI**: Displays real-time corrective messages and session statistics.
-6.  **Workout Manager**: Tracks session-wide totals (reps, correctness, time).
+### Tech Stack
+**Kotlin | Android Studio | Jetpack Compose | CameraX | MediaPipe Pose**
 
-## Adding a New Exercise
-
-To add a new exercise (e.g., Push-up):
-
-1.  **Define New Constants**: Add landmark indices and angle thresholds in a new Rule Engine class.
-2.  **Update Kinematic Calculator**: Add any new joint angle calculations needed (e.g., elbow angle).
-3.  **Create Rule Engine**: Implement a new state machine (e.g., `PushUpRuleEngine`) that defines the phases and technique rules.
-4.  **Update UI**: Modify the workout screen to allow exercise selection and pass the corresponding data to the pipeline.
+Developed as a Computer Engineering final project at Ruppin Academic Center.
